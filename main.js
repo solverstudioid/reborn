@@ -30,7 +30,7 @@ function putar(v) {
 const lihat = new IntersectionObserver(daftar => {
   for (const { target: v, isIntersecting } of daftar) isIntersecting ? putar(v) : v.pause();
 }, { rootMargin: '120px 0px' });
-for (const v of semua('.latar, .layar video, .album video')) lihat.observe(v);
+for (const v of semua('.latar, .layar video, .album video, .proyek video')) lihat.observe(v);
 if (diam) for (const v of semua('video')) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; }
 
 // Cerita: kalimat yang lewat di tengah layar memilih gambarnya.
@@ -50,6 +50,9 @@ ganti(0); adegan[0].pause();
 
 // Pekerjaan: pilih tugas, lihat klipnya, dan slip gajinya.
 const SLIP = {
+  'kerja-kurir': ['Kilat Kirim', 'Muat paket, antar, pilih cara serah yang benar', 170000],
+  'kerja-barista': ['Bean There Café', 'Tarik espresso tepat waktu, racik sesuai pesanan', 165000],
+  'kerja-kantor': ['Braga Digital', 'Susun arsip, periksa laporan, balas email', 220000],
   'kerja-fotokopi': ['Copy Corner', 'Atur kertas, jumlah, warna, lalu jilid', 150000],
   'kerja-atk': ['Copy Corner', 'Ambil pesanan dari rak, jangan salah hitung', 150000],
   'kerja-masak': ['Dapur MBG', 'Tiga kompor, angkat tepat waktu', 180000],
