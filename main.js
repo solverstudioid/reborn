@@ -1,7 +1,7 @@
 // Alamat file unduhan. Ganti di sini saja kalau filenya pindah.
 const UNDUH = {
-  windows: { alamat: 'https://github.com/solverstudioid/reborn/releases/download/v1.0/REBORN-1.0-Windows-Setup.exe' },
-  mac: { alamat: 'https://github.com/solverstudioid/reborn/releases/download/v1.0/REBORN-1.0-Mac.dmg' },
+  windows: { alamat: 'https://github.com/solverstudioid/reborn/releases/download/v1.1/REBORN-1.1-Windows-Setup.exe' },
+  mac: { alamat: 'https://github.com/solverstudioid/reborn/releases/download/v1.1/REBORN-1.1-Mac.dmg' },
 };
 
 const diam = matchMedia('(prefers-reduced-motion: reduce)').matches;
