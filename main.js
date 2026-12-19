@@ -24,6 +24,10 @@ if (apel) {
   document.querySelector('.awal .catatan').textContent = 'Belum ada untuk iPhone. Gratis untuk Android, Windows, dan Mac.';
 }
 
+// Trailer: diputar sendiri oleh pengunjung (dengan suara), berhenti kalau digulir jauh.
+const trailer = document.getElementById('trailer-video');
+if (trailer) new IntersectionObserver(([e]) => { if (!e.isIntersecting && !trailer.paused) trailer.pause(); }, { threshold: 0.15 }).observe(trailer);
+
 // Video: dimuat saat hampir terlihat, jalan hanya saat terlihat.
 function putar(v) {
   if (v.dataset.src && !v.src) v.src = v.dataset.src;

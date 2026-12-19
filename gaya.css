@@ -44,6 +44,11 @@ a{color:inherit}
 .awal h1+p{max-width:34em;margin-top:20px;font-size:clamp(1.0625rem,1.4vw,1.3rem);color:#dbe2ee}
 .pilih-unduh{display:grid;gap:10px;min-width:270px}
 .ambil .catatan{margin-top:14px;max-width:270px}
+.tonton{display:inline-block;margin-top:10px;font-size:16px;font-weight:500;color:var(--teks);text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4);transition:text-decoration-color .15s}
+.tonton:hover{text-decoration-color:var(--mint)}
+.trailer>*{max-width:var(--lebar);margin-inline:auto}
+.layar-trailer{border-radius:var(--b1);overflow:hidden;background:#000;aspect-ratio:16/9}
+.layar-trailer video{width:100%;height:100%;object-fit:cover}
 
 /* story: one full screen, the scenes change behind the words */
 .cerita{position:relative}
@@ -60,7 +65,7 @@ a{color:inherit}
 .babak h2{font-size:clamp(2.5rem,6.4vw,6rem);max-width:11em}
 .babak p{margin-top:14px;font-size:clamp(1.125rem,1.7vw,1.5rem);max-width:28em;color:#dbe2ee}
 
-.kerja,.lepas,.kota,.naik,.unduh{padding:clamp(80px,11vw,152px) var(--tepi)}
+.kerja,.lepas,.kota,.naik,.unduh,.trailer{padding:clamp(80px,11vw,152px) var(--tepi)}
 .kerja>*,.lepas>*,.kota>*,.naik>*,.unduh>*{max-width:var(--lebar);margin-inline:auto}
 .kerja-kepala,.naik-kepala{display:grid;grid-template-columns:1.5fr 1fr;gap:20px 64px;align-items:end;margin-bottom:clamp(28px,4vw,56px)}
 .kerja-kepala p,.naik-kepala p{color:var(--teks2);font-size:1.1875rem}
