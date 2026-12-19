@@ -1,6 +1,6 @@
 # REBORN
 
-Simulator kehidupan 3D di Braga Lama, Bandung. Gratis untuk Windows dan Mac.
+Simulator kehidupan 3D di Braga Lama, Bandung. Gratis untuk Windows, Mac, dan Android (uji coba).
 
 - Website: https://solverstudioid.github.io/reborn/
 - Unduhan: https://github.com/solverstudioid/reborn/releases/latest

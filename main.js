@@ -1,7 +1,8 @@
 // Alamat file unduhan. Ganti di sini saja kalau filenya pindah.
 const UNDUH = {
-  windows: { alamat: 'https://github.com/solverstudioid/reborn/releases/download/v1.1/REBORN-1.1-Windows-Setup.exe' },
-  mac: { alamat: 'https://github.com/solverstudioid/reborn/releases/download/v1.1/REBORN-1.1-Mac.dmg' },
+  windows: { alamat: 'https://github.com/solverstudioid/reborn/releases/download/v1.2/REBORN-1.2-Windows-Setup.exe' },
+  mac: { alamat: 'https://github.com/solverstudioid/reborn/releases/download/v1.2/REBORN-1.2-Mac.dmg' },
+  android: { alamat: 'https://github.com/solverstudioid/reborn/releases/download/v1.2/REBORN-1.2-Android.apk' },
 };
 
 const diam = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -10,16 +11,17 @@ const rupiah = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
 
 // Unduhan: satu sumber alamat, dan sistem pengunjung ditaruh di depan.
 for (const a of semua('[data-unduh]')) a.href = UNDUH[a.dataset.unduh].alamat;
-const ponsel = /Android|iPhone|iPad/i.test(navigator.userAgent);
-const sistem = /Mac/i.test(navigator.platform) && !ponsel ? 'mac' : 'windows';
+const android = /Android/i.test(navigator.userAgent), apel = /iPhone|iPad/i.test(navigator.userAgent);
+const sistem = android ? 'android' : /Mac/i.test(navigator.platform) && !apel ? 'mac' : 'windows';
 document.querySelector(`[data-sistem=${sistem}]`).classList.add('milikmu');
-if (sistem === 'mac') {
+{
+  // The visitor's own system leads; the others follow as outlined buttons.
   const wadah = document.querySelector('.pilih-unduh');
-  const [w, m] = semua('.tombol', wadah);
-  wadah.prepend(m); m.classList.remove('garis'); w.classList.add('garis');
+  for (const t of semua('.tombol', wadah)) t.classList.toggle('garis', t.dataset.unduh !== sistem);
+  wadah.prepend(wadah.querySelector(`[data-unduh=${sistem}]`));
 }
-if (ponsel) {
-  document.querySelector('.awal .catatan').textContent = 'Gratis untuk komputer Windows dan Mac. Buka halaman ini di komputermu untuk memasangnya.';
+if (apel) {
+  document.querySelector('.awal .catatan').textContent = 'Belum ada untuk iPhone. Gratis untuk Android, Windows, dan Mac.';
 }
 
 // Video: dimuat saat hampir terlihat, jalan hanya saat terlihat.
